@@ -1,0 +1,41 @@
+services:
+  zenmark:
+    build: .
+    container_name: zenmark
+    ports:
+      - "${ZENMARK_PORT:-8080}:8080"
+    environment:
+      NODE_ENV: production
+      ZENMARK_ACCESS_MODE: ${ZENMARK_ACCESS_MODE:-family}
+      ZENMARK_ACCESS_TOKEN: ${ZENMARK_ACCESS_TOKEN:-}
+      ZENMARK_FAMILY_NAME: ${ZENMARK_FAMILY_NAME:-ZenMark Family}
+      ZENMARK_SMTP_HOST: ${ZENMARK_SMTP_HOST:-}
+      ZENMARK_SMTP_PORT: ${ZENMARK_SMTP_PORT:-587}
+      ZENMARK_SMTP_SECURE: ${ZENMARK_SMTP_SECURE:-false}
+      ZENMARK_SMTP_USER: ${ZENMARK_SMTP_USER:-}
+      ZENMARK_SMTP_PASS: ${ZENMARK_SMTP_PASS:-}
+      ZENMARK_SMTP_FROM: ${ZENMARK_SMTP_FROM:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      JINA_READER_ENABLED: ${JINA_READER_ENABLED:-0}
+      SEARCH_FALLBACK_ENABLED: ${SEARCH_FALLBACK_ENABLED:-0}
+      SEARCH_FALLBACK_PROVIDERS: ${SEARCH_FALLBACK_PROVIDERS:-google,bing}
+      SEARCH_FALLBACK_MAX_RESULTS: ${SEARCH_FALLBACK_MAX_RESULTS:-3}
+      SEARCH_FALLBACK_TIMEOUT: ${SEARCH_FALLBACK_TIMEOUT:-8000}
+      AI_QUEUE_AUTO_RECOVER: ${AI_QUEUE_AUTO_RECOVER:-0}
+      SCRAPE_MAX_BYTES: ${SCRAPE_MAX_BYTES:-1572864}
+      SCREENSHOT_SERVICE: ${SCREENSHOT_SERVICE:-hqapi}
+      HQAPI_KEY: ${HQAPI_KEY:-}
+      HQAPI_URL_TEMPLATE: ${HQAPI_URL_TEMPLATE:-}
+      THUMBNAIL_KEY: ${THUMBNAIL_KEY:-}
+      THUMBNAIL_WIDTH: ${THUMBNAIL_WIDTH:-1600}
+    volumes:
+      - ./data:/app/data
+      - ./public/covers:/app/public/covers
+      - ./public/icons:/app/public/icons
+      - ./public/backgrounds:/app/public/backgrounds
+    restart: unless-stopped

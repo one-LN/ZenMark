@@ -1,0 +1,50 @@
+node_modules
+
+# Secrets and local environment files. docker compose reads .env from the host.
+.env
+.env.*
+
+# Runtime data is mounted through volumes.
+data
+public/covers
+public/icons
+public/backgrounds
+
+# Logs and temporary files.
+logs
+*.log
+server*.log
+tmp-*.log
+zenmark-*.log
+*.tmp
+*.tmp.json
+
+# VCS and local tooling.
+.git
+.gitignore
+.workbuddy
+
+# Development-only files.
+README.md
+TODO.md
+CLAUDE.md
+AGENTS.md
+public/src
+tailwind.config.js
+test*.jpg
+test*.png
+ScreenShot_*.png
+ScreenShot_*.jpg
+ScreenShot_*.jpeg
+nul
+
+# Runtime only needs the generated FontAwesome subset and the solid woff2 font.
+public/vendor/fontawesome/all.min.css
+public/vendor/fontawesome/webfonts/*.ttf
+public/vendor/fontawesome/webfonts/fa-brands-400.woff2
+public/vendor/fontawesome/webfonts/fa-regular-400.woff2
+public/vendor/fontawesome/webfonts/fa-v4compatibility.woff2
+
+# OS files.
+.DS_Store
+Thumbs.db
